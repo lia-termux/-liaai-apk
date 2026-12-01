@@ -77,7 +77,7 @@ class BubbleService : Service() {
                     wm?.updateViewLayout(v, lp)
                     true
                 }
-                MotionEvent.ACTION_UP -> { if (!moved) startActivity(openIntent()); true }
+                MotionEvent.ACTION_UP -> { if (!moved) { if (ScreenService.active) { try { ScreenService.lastShot = ScreenService.capture() } catch (ex: Exception) {} }; startActivity(openIntent().putExtra("bubble", true)) }; true }
                 else -> false
             }
         }
