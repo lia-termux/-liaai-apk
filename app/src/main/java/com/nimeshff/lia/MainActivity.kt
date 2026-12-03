@@ -34,6 +34,7 @@ class MainActivity : Activity() {
         web.addJavascriptInterface(sp, "LIANS")
         web.addJavascriptInterface(PhoneBridge(this, token), "LIANP")
         web.addJavascriptInterface(Bridge2(this, token), "LIAN2")
+        web.addJavascriptInterface(Bridge3(this, token), "LIAN3")
         web.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView, url: String?) {
                 if (url != null && url.startsWith("http://localhost:8080")) {

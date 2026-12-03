@@ -12,7 +12,7 @@ import android.webkit.JavascriptInterface
 class Bridge2(private val act: Activity, private val token: String) {
     private fun ok(t: String) = t == token
 
-    @JavascriptInterface fun version(t: String): String = if (ok(t)) "0.3.1" else ""
+    @JavascriptInterface fun version(t: String): String = if (ok(t)) "0.4.0" else ""
 
     @JavascriptInterface fun startScreen(t: String): Boolean {
         if (!ok(t)) return false
